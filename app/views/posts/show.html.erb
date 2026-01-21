@@ -1,0 +1,11 @@
+<h1><%= @post.title %></h1>
+
+<p><%= @post.body %></p>
+
+<% if user_signed_in? %>
+  <p><strong>Author:</strong> <%= @post.user.email %></p>
+<% else %>
+  <p><em>Log in to see the author's details.</em></p>
+<% end %>%>
+
+<p><%= link_to 'Back to Posts', root_path %></p>

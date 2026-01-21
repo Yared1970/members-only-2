@@ -1,0 +1,48 @@
+<h1>Members Only Clubhouse</h1>
+
+<nav>
+  <% if user_signed_in? %>
+    <p>
+      Signed in as <strong><%= current_user.email %></strong>
+    </p>
+
+    <%= link_to "New post", new_post_path %>
+
+    <%= button_to "Log out",
+          destroy_user_session_path,
+          method: :delete %>
+
+  <% else %>
+    <%= link_to "Sign up", new_user_registration_path %> |
+    <%= link_to "Log in", new_user_session_path %>
+  <% end %>
+</nav>
+
+<hr>
+
+<% @posts.each do |post| %>
+  <article>
+    <h2><%= link_to post.title, post_path(post) %></h2>
+
+    <p><%= truncate(post.body, length: 200) %></p>
+
+    <% if user_signed_in? %>
+      <p>
+        <strong>Author:</strong>
+        <%= post.user&.email || "(unknown)" %>
+      </p>
+
+      <% if post.user == current_user %>
+        <%= button_to "Delete post",
+              post_path(post),
+              method: :delete,
+              data: { confirm: "Are you sure?" } %>
+      <% end %>
+
+    <% else %>
+      <p><em>Author:</em> (members only)</p>
+    <% end %>
+  </article>
+
+  <hr>
+<% end %>
